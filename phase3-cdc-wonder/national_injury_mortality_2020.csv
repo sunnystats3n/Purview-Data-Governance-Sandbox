@@ -1,0 +1,70 @@
+year,injury_intent,injury_mechanism,deaths,suppressed,population
+2020,Unintentional,"Cut/Pierce",166,False,329484123
+2020,Unintentional,"Drowning",4177,False,329484123
+2020,Unintentional,"Fall",42114,False,329484123
+2020,Unintentional,"Fire/Flame",2951,False,329484123
+2020,Unintentional,"Hot object/Substance",85,False,329484123
+2020,Unintentional,"Firearm",535,False,329484123
+2020,Unintentional,"Machinery",530,False,329484123
+2020,Unintentional,"Motor Vehicle Traffic",40698,False,329484123
+2020,Unintentional,"Other Pedal cyclist",454,False,329484123
+2020,Unintentional,"Other Pedestrian",899,False,329484123
+2020,Unintentional,"Other land transport",1403,False,329484123
+2020,Unintentional,"Other transport",938,False,329484123
+2020,Unintentional,"Natural/Environmental",2118,False,329484123
+2020,Unintentional,"Overexertion",20,False,329484123
+2020,Unintentional,"Poisoning",87404,False,329484123
+2020,Unintentional,"Struck by or against",906,False,329484123
+2020,Unintentional,"Suffocation",6768,False,329484123
+2020,Unintentional,"Other specified, classifiable Injury",1446,False,329484123
+2020,Unintentional,"Other specified, not elsewhere classified Injury",1078,False,329484123
+2020,Unintentional,"Unspecified Injury",6265,False,329484123
+2020,Suicide,"Cut/Pierce",907,False,329484123
+2020,Suicide,"Drowning",498,False,329484123
+2020,Suicide,"Fall",1074,False,329484123
+2020,Suicide,"Fire/Flame",175,False,329484123
+2020,Suicide,"Hot object/Substance",0,False,329484123
+2020,Suicide,"Firearm",24292,False,329484123
+2020,Suicide,"Other land transport",161,False,329484123
+2020,Suicide,"Poisoning",5528,False,329484123
+2020,Suicide,"Struck by or against",0,False,329484123
+2020,Suicide,"Suffocation",12495,False,329484123
+2020,Suicide,"Other specified, classifiable Injury",638,False,329484123
+2020,Suicide,"Other specified, not elsewhere classified Injury",125,False,329484123
+2020,Suicide,"Unspecified Injury",86,False,329484123
+2020,Homicide,"Cut/Pierce",2063,False,329484123
+2020,Homicide,"Drowning",26,False,329484123
+2020,Homicide,"Fall",14,False,329484123
+2020,Homicide,"Fire/Flame",116,False,329484123
+2020,Homicide,"Hot object/Substance",,True,329484123
+2020,Homicide,"Firearm",19384,False,329484123
+2020,Homicide,"Other land transport",99,False,329484123
+2020,Homicide,"Other transport",0,False,329484123
+2020,Homicide,"Poisoning",179,False,329484123
+2020,Homicide,"Struck by or against",265,False,329484123
+2020,Homicide,"Suffocation",415,False,329484123
+2020,Homicide,"Other specified, classifiable Injury",187,False,329484123
+2020,Homicide,"Other specified, not elsewhere classified Injury",450,False,329484123
+2020,Homicide,"Unspecified Injury",1375,False,329484123
+2020,Undetermined ,"Cut/Pierce",32,False,329484123
+2020,Undetermined ,"Drowning",306,False,329484123
+2020,Undetermined ,"Fall",90,False,329484123
+2020,Undetermined ,"Fire/Flame",198,False,329484123
+2020,Undetermined ,"Hot object/Substance",,True,329484123
+2020,Undetermined ,"Firearm",400,False,329484123
+2020,Undetermined ,"Other land transport",33,False,329484123
+2020,Undetermined ,"Poisoning",3923,False,329484123
+2020,Undetermined ,"Struck by or against",,True,329484123
+2020,Undetermined ,"Suffocation",133,False,329484123
+2020,Undetermined ,"Other specified, classifiable Injury",51,False,329484123
+2020,Undetermined ,"Other specified, not elsewhere classified Injury",211,False,329484123
+2020,Undetermined ,"Unspecified Injury",662,False,329484123
+2020,Legal Intervention / Operations of War,"Cut/Pierce",0,False,329484123
+2020,Legal Intervention / Operations of War,"Fire/Flame",0,False,329484123
+2020,Legal Intervention / Operations of War,"Firearm",611,False,329484123
+2020,Legal Intervention / Operations of War,"Other transport",0,False,329484123
+2020,Legal Intervention / Operations of War,"Poisoning",0,False,329484123
+2020,Legal Intervention / Operations of War,"Struck by or against",0,False,329484123
+2020,Legal Intervention / Operations of War,"Other specified, classifiable Injury",20,False,329484123
+2020,Legal Intervention / Operations of War,"Other specified, not elsewhere classified Injury",138,False,329484123
+2020,Legal Intervention / Operations of War,"Unspecified Injury",24,False,329484123

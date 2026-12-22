@@ -9,7 +9,7 @@
 ### 📌 Project Executive Summary
 This project demonstrates an enterprise-grade execution of modern **Data Governance, Asset Lineage, and Metadata Management** utilizing the **Microsoft Purview Unified Catalog**. 
 
-Built to simulate the data challenges faced by strictly regulated industries (Banking and Healthcare), this sandbox moves past theoretical frameworks to deploy real-world implementations. The project is split into a **Two-Phase Governance Lifecycle Framework** designed to stress-test Purview’s behavioural object model specifically evaluating the structural relationship between **Domains, Data Products, Data Assets, Business Glossaries, and Automated Classification Engines**.
+Built to simulate the data challenges faced by strictly regulated industries (Banking and Healthcare), this sandbox moves past theoretical frameworks to deploy real-world implementations. Phases 1-2 stress-test Purview's behavioural object model — the structural relationship between **Domains, Data Products, Data Assets, Business Glossaries, and Automated Classification Engines** — against synthetic, then real, Canadian (CIHI) injury-hospitalization data. **Phase 3 continues the same injury-epidemiology data-quality thread on United States (CDC) mortality data, with no Purview component** (the Azure student-trial subscription Phases 1-2 used expired on graduation) — see its scope note for why, and why that's an honest limitation worth stating rather than hiding.
 
 ### 🔗 Companion Project
 This project sits alongside a companion build, the [OSFI Guideline E-23 Model Governance Pack](https://github.com/sunnystats3n/OSFI-E23-Model-Governance-Pack). PIPEDA Principle 4.3.4 puts health records and financial records in the same top-sensitivity tier — both demand the same governance rigour: access control, audit trail, and documented risk assessment before the data or model is used. This project builds that rigour for hospitalization data; the OSFI pack builds it for a credit-risk model.
@@ -38,6 +38,17 @@ This project sits alongside a companion build, the [OSFI Guideline E-23 Model Go
 * **Data Lineage Validation:** Validated the reshaped data assets against CIHI’s published regional control totals across all 14 jurisdictions to guarantee zero data drift before Purview registration.
 * **Deep-Dive Case Study:** [Read Phase 2 Report](case-study-phase-2-real-cihi-data.md)
 * **Reproducible pipeline:** [`scripts/transform_cihi_injury_data.py`](scripts/transform_cihi_injury_data.py) implements the ETL and validation described above as runnable code — tested against a synthetic fixture (`tests/fixtures/`, 11/11 tests passing) that mimics the real file's structure without redistributing CIHI's own published Materials. See [Reproducing the Phase 2 pipeline](#-reproducing-the-phase-2-pipeline) below.
+
+## Phase 3 — Real CDC data, United States (no Purview component)
+
+[`case-study-phase-3-cdc-wonder-us-data.md`](case-study-phase-3-cdc-wonder-us-data.md)
+
+#### 🇺🇸 Phase 3 — National Mortality Data, Verified Before Trusted
+* **Core Focus:** Acquiring and validating real United States federal mortality data — CDC WONDER's Underlying Cause of Death database — via CDC's own documented API, not by scraping the interactive web form.
+* **Three genuine mistakes caught, not assumed away:** (1) the automated API silently refuses any state/county-level query — a deliberate privacy restriction, not a bug; (2) a value filter (Injury Intent) with no paired "filter" parameter did nothing on its own, producing 45,222 Firearm deaths — the well-known *all-intents* total — under an "Unintentional" label, until promoted to a group-by dimension; (3) the official example template's age default was silently infants-only (`"0"` = "< 1 year", not "All Ages"). All three were caught by checking output against something independent, not by trusting a 200 response.
+* **Closed-loop validation:** the corrected query's Firearm counts, summed across all five intents, reconcile exactly to 45,222 against a citable external source (Johns Hopkins Bloomberg School of Public Health, citing CDC/NVSS) — encoded as an automated, tested check, not a one-off manual comparison.
+* **Reproducible pipeline:** [`phase3-cdc-wonder/fetch_national_injury_mortality.py`](phase3-cdc-wonder/fetch_national_injury_mortality.py), 11/11 tests passing (`phase3-cdc-wonder/tests/`). Unlike Phase 2's CIHI data, CDC WONDER's output is U.S. government work and public domain — the real fetched data (`national_injury_mortality_2020.csv`, `raw_response_2020.xml`) is committed directly, no synthetic-fixture workaround needed.
+* **Deep-Dive Case Study:** [Read Phase 3 Report](case-study-phase-3-cdc-wonder-us-data.md)
 
 
 ### 🔍 Production Platform Breakthroughs & Issue Resolution
@@ -85,3 +96,24 @@ python3 -m unittest tests.test_transform -v
 ```
 
 *Source: Canadian Institute for Health Information (CIHI), "Injury and Trauma Emergency Department and Hospitalization Statistics." CIHI is credited as the source of the underlying data per their terms of use; CIHI has not reviewed or endorsed this project.*
+
+---
+
+### 🔁 Reproducing the Phase 3 pipeline
+
+```bash
+cd phase3-cdc-wonder
+pip install -r requirements.txt
+
+# Run the offline unit tests (no network needed):
+python3 -m unittest tests.test_fetch -v
+
+# Re-run the live query yourself (CDC WONDER is free, public domain, no
+# registration required beyond the data-use attestation baked into the
+# script itself via accept_datause_restrictions):
+python3 fetch_national_injury_mortality.py --year 2020 --outdir .
+```
+
+CDC asks that automated queries be spaced roughly 2 minutes apart; the live script is a single request per run, so this only matters if you run it repeatedly in quick succession.
+
+*Source: Centers for Disease Control and Prevention (CDC), National Center for Health Statistics, WONDER Online Database, Underlying Cause of Death 1999-2020. Public domain U.S. government data; CDC has not reviewed or endorsed this project.*

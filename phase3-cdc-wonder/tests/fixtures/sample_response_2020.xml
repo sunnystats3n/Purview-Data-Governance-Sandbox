@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<page>
+<!--
+  A genuine (trimmed) excerpt of CDC WONDER's real D76 response for the
+  2020 national Injury Intent x Mechanism query built by
+  fetch_national_injury_mortality.py, not fabricated data. Trimmed to
+  the Firearm rows (all 5 intents) plus a few other mechanisms, enough to
+  exercise the parser and the cross-intent reconciliation check without
+  needing a live network call for every test run.
+-->
+<response>
+<data-table>
+<r><c l="Unintentional"/><c l="Cut/Pierce"/><c v="166"/><c v="329,484,123"/><c v="0.1"/></r>
+<r><c l="Unintentional"/><c l="Fall"/><c v="42,114"/><c v="329,484,123"/><c v="12.8"/></r>
+<r><c l="Unintentional"/><c l="Firearm"/><c v="535"/><c v="329,484,123"/><c v="0.2"/></r>
+<r><c l="Unintentional"/><c l="Motor Vehicle Traffic"/><c v="40,698"/><c v="329,484,123"/><c v="12.4"/></r>
+<r><c l="Suicide"/><c l="Firearm"/><c v="24,292"/><c v="329,484,123"/><c v="7.4"/></r>
+<r><c l="Homicide"/><c l="Firearm"/><c v="19,384"/><c v="329,484,123"/><c v="5.9"/></r>
+<r><c l="Undetermined "/><c l="Firearm"/><c v="400"/><c v="329,484,123"/><c v="0.1"/></r>
+<r><c l="Legal Intervention / Operations of War"/><c l="Firearm"/><c v="611"/><c v="329,484,123"/><c v="0.2"/></r>
+</data-table>
+</response>
+</page>
