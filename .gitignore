@@ -1,0 +1,13 @@
+# Local copies of the real CIHI source file and anything derived from it.
+# CIHI's terms of use (https://www.cihi.ca/en/about-cihi/terms-of-use)
+# don't permit redistributing CIHI Materials or derivative works without
+# their written authorization -- never commit these, even accidentally.
+# Only the synthetic fixture under tests/fixtures/ is tracked.
+/data/
+*_RAW.csv
+*_tidy.csv
+!tests/fixtures/synthetic_injury_sample.csv
+
+__pycache__/
+*.pyc
+.DS_Store

@@ -37,6 +37,7 @@ This project sits alongside a companion build, the [OSFI Guideline E-23 Model Go
 * **The Pipeline Environment:** Implemented a raw-to-curated ETL data pipeline, executing critical data quality checks across multiple operational layers (resolving non-UTF-8 encoding issues, managing statistical data suppression, and extracting embedded footers). 
 * **Data Lineage Validation:** Validated the reshaped data assets against CIHI’s published regional control totals across all 14 jurisdictions to guarantee zero data drift before Purview registration.
 * **Deep-Dive Case Study:** [Read Phase 2 Report](case-study-phase-2-real-cihi-data.md)
+* **Reproducible pipeline:** [`scripts/transform_cihi_injury_data.py`](scripts/transform_cihi_injury_data.py) implements the ETL and validation described above as runnable code — tested against a synthetic fixture (`tests/fixtures/`, 11/11 tests passing) that mimics the real file's structure without redistributing CIHI's own published Materials. See [Reproducing the Phase 2 pipeline](#-reproducing-the-phase-2-pipeline) below.
 
 
 ### 🔍 Production Platform Breakthroughs & Issue Resolution
@@ -52,3 +53,35 @@ When deploying data governance at scale, platform anomalies routinely disrupt me
 * **Enterprise Architecture Mapping:** Practical application of **DAMA-DMBOK2** core dimensions (Data Quality, Metadata Management, and Data Lineage) in a modern Azure cloud environment.
 * **Regulatory Readiness:** Demonstrating how to build a unified data asset fabric that satisfies modern privacy and audit requirements (**PIPEDA, BCBS 239**).
 * **Vendor & Platform Expertise:** Moving past abstract software definitions to showcase genuine, production-level expertise in configuring, debugging, and maintaining **Microsoft Purview** environments.
+
+---
+
+### 🔁 Reproducing the Phase 2 pipeline
+
+Phase 2's ETL and validation claims (encoding fix, title/footer stripping, suppression handling, "all 14 jurisdictions reconciled exactly") are implemented as runnable code in [`scripts/transform_cihi_injury_data.py`](scripts/transform_cihi_injury_data.py), not just described in prose.
+
+**On CIHI's data, not just this code:** CIHI's [terms of use](https://www.cihi.ca/en/about-cihi/terms-of-use) permit non-commercial research/reference use of CIHI Materials, but don't permit redistributing modified or derivative versions without CIHI's written authorization. So this repository ships the transformation script (original work, freely shareable) and a **synthetic** test fixture built to match the source file's documented structure — title row, embedded footer, suppression markers, thousands-separator quoting — but containing no real CIHI figures. It does **not** ship the real CIHI source file or anything derived from it.
+
+To run it against the real data yourself:
+
+```bash
+pip install -r scripts/requirements.txt
+
+# 1. Download the current "Injury and Trauma Emergency Department and
+#    Hospitalization Statistics" release yourself from CIHI:
+#    https://www.cihi.ca/en/injury-and-trauma-emergency-department-and-hospitalization-statistics
+
+# 2. Run the pipeline against your local copy:
+python3 scripts/transform_cihi_injury_data.py \
+    --input /path/to/your/downloaded-cihi-file.csv \
+    --fiscal-year 2024-2025 \
+    --outdir ./local-output   # optional; omit to just print validation results
+```
+
+To run it against the included synthetic fixture instead (no download needed, no real CIHI data involved):
+
+```bash
+python3 -m unittest tests.test_transform -v
+```
+
+*Source: Canadian Institute for Health Information (CIHI), "Injury and Trauma Emergency Department and Hospitalization Statistics." CIHI is credited as the source of the underlying data per their terms of use; CIHI has not reviewed or endorsed this project.*

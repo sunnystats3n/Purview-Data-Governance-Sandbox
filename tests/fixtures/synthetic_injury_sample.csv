@@ -1,0 +1,13 @@
+,"Injury/Trauma Emergency Department Hospitalizations Ñ Synthetic Test Fixture, 2024Ð2025",,,,,,,,,,,,,,,
+row_label,cause_of_injury_group,ON,QC,BC,AB,MB,SK,NS,NB,NL,PE,YT,NT,NU,CAN,row_total
+,Falls,120,95,80,40,15,10,8,5,x,3,x,x,2,378,
+,Transport collisions,200,150,130,70,25,18,12,9,6,4,1,x,x,625,
+,Accidental poisoning,"1,097",430,310,150,45,30,20,x,10,5,2,1,1,2101,
+,Assault,300,220,180,90,35,22,x,x,8,3,1,1,1,861,
+,Total,1717,895,700,350,120,80,40,14,24,15,4,2,4,3965,
+,,,,,,,,,,,,,,,,
+,Notes,,,,,,,,,,,,,,,
+,x: cell suppressed due to small cell size (disclosure control).,,,,,,,,,,,,,,,
+,Source: Synthetic test fixture Ñ not real CIHI data.,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
