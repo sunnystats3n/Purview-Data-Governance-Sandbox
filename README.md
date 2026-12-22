@@ -1,6 +1,6 @@
 # Enterprise Data Governance Sandbox: End-to-End Asset Lineage & Data Quality in Microsoft Purview
 
-**Author:** Ogbonnaya Nzie Ezichi — [LinkedIn]() · [GitHub]() · [Google Scholar]()
+**Author:** Ogbonnaya Nzie Ezichi — [LinkedIn](https://www.linkedin.com/in/ogbonnaya-nzie-ezichi-msc-065687a6/) · [GitHub](https://github.com/sunnystats3n)
 
 📄 **[Download the one-page PDF summary](one-pager.pdf)**
 
@@ -32,7 +32,7 @@ This project sits alongside a companion build, the [OSFI Guideline E-23 Model Go
 
 [`case-study-phase-2-real-cihi-data.md`](case-study-phase-2-real-cihi-data.md)
 
-A#### 📈 Phase 2 — Production-Scale Ingestion & Platform Troubleshooting
+#### 📈 Phase 2 — Production-Scale Ingestion & Platform Troubleshooting
 * **Core Focus:** Scaling the framework using real, public-health institutional data from the **Canadian Institute for Health Information (CIHI)** covering injury and trauma emergency department hospitalizations.
 * **The Pipeline Environment:** Implemented a raw-to-curated ETL data pipeline, executing critical data quality checks across multiple operational layers (resolving non-UTF-8 encoding issues, managing statistical data suppression, and extracting embedded footers). 
 * **Data Lineage Validation:** Validated the reshaped data assets against CIHI’s published regional control totals across all 14 jurisdictions to guarantee zero data drift before Purview registration.
